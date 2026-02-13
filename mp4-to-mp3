@@ -1,0 +1,33 @@
+import os
+import moviepy
+
+
+def toplu_donustur(klasor_yolu):
+    # Çıktıların kaydedileceği klasörü oluştur
+    cikti_klasoru = os.path.join("C:/Users/HP/PycharmProjects/Test", "donusturulen_mp3ler")
+    if not os.path.exists(cikti_klasoru):
+        os.makedirs(cikti_klasoru)
+
+    # Klasördeki mp4 dosyalarını listele
+    dosyalar = [f for f in os.listdir(klasor_yolu) if f.endswith(".mp4")]
+
+    toplam_dosya = len(dosyalar)
+    print(f"{toplam_dosya} dosya bulundu. İşlem başlıyor...\n")
+
+    for i, dosya_adi in enumerate(dosyalar, 1):
+        mp4_yolu = os.path.join(klasor_yolu, dosya_adi)
+        mp3_adi = dosya_adi.replace(".mp4", ".mp3")
+        mp3_yolu = os.path.join(cikti_klasoru, mp3_adi)
+
+        print(f"[{i}/{toplam_dosya}] Dönüştürülüyor: {dosya_adi}")
+
+        try:
+            # Sesi videodan ayıkla ve kaydet
+
+            ses_dosyasi = moviepy.AudioFileClip(mp4_yolu)
+            ses_dosyasi.write_audiofile(mp3_yolu, logger=None)  # logger=None gereksiz çıktıları gizler
+            ses_dosyasi.close()
+        except Exception as e:
+            print(f"Hata oluştu ({dosya_adi}): {e}")
+
+    print("\nİşlem tamamlandı! Dosyalar 'donusturulen_mp3ler' klasöründe.")
